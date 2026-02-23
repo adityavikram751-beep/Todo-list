@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya • fashion & lifestyle – ultimate edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fff; font-family: 'Lato', sans-serif; color: #1d1d1d; font-size: 14px; }
+
+    /* === Aditya signature styles – black, white, red #ee5f73 === */
+    .top-strip { background: #000; color: #aaa; font-size: 11px; text-align: center; padding: 8px 20px; letter-spacing: 0.3px; border-bottom: 1px solid #222; }
+    .top-strip strong { color: #fff; font-weight: 600; }
+
+    /* ----- HEADER (Aditya EXACT) ----- */
+    .hdr { background: #000; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #222; }
+    .hdr-inner { max-width: 1440px; margin: 0 auto; height: 70px; display: flex; align-items: center; padding: 0 30px; gap: 30px; }
+    .logo { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800; color: #fff; cursor: pointer; letter-spacing: 1.5px; text-transform: uppercase; flex-shrink: 0; }
+
+    .hdr-srch { flex: 1; max-width: 500px; height: 46px; background: #fff; border: 1px solid #333; display: flex; align-items: center; border-radius: 30px; overflow: hidden; transition: border-color 0.2s; }
+    .hdr-srch:focus-within { border-color: #888; }
+    .hdr-srch input { flex: 1; background: transparent; border: none; outline: none; color: #000; font-size: 14px; padding: 0 18px; font-family: 'Lato', sans-serif; height: 100%; }
+    .hdr-srch input::placeholder { color: #999; }
+    .hdr-srch button { width: 50px; height: 100%; background: transparent; border: none; cursor: pointer; color: #333; display: flex; align-items: center; justify-content: center; transition: color 0.2s; }
+    .hdr-srch button:hover { color: #000; }
+    .hdr-srch svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .hdr-nav { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .hico { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 12px; cursor: pointer; color: #fff; border-radius: 0; transition: opacity 0.2s; background: none; border: none; font-family: 'Lato', sans-serif; position: relative; white-space: nowrap; opacity: 0.9; }
+    .hico:hover { opacity: 1; }
+    .hico .hi { font-size: 22px; line-height: 1; }
+    .hico .hl { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+    .hbadge { position: absolute; top: 2px; right: 4px; background: #ee5f73; color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+    .signin-btn { background: #fff; color: #000; border: none; padding: 8px 24px; font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; font-family: 'Montserrat', sans-serif; text-transform: uppercase; border-radius: 20px; transition: all 0.2s; }
+    .signin-btn:hover { background: #f0f0f0; }
+
+    .user-row { display: flex; align-items: center; gap: 12px; color: #fff; }
+    .uname-lbl { color: #fff; font-weight: 600; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; text-transform: capitalize; }
+    .signout-btn { background: none; border: 1px solid #444; color: #ddd; padding: 5px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; font-family: 'Montserrat', sans-serif; text-transform: uppercase; border-radius: 20px; transition: all 0.2s; }
+    .signout-btn:hover { border-color: #fff; color: #fff; }
+
+    /* ----- CATEGORY BAR (Aditya) ----- */
+    .catbar { background: #fff; border-bottom: 1px solid #eee; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+    .catbar-in { max-width: 1440px; margin: 0 auto; display: flex; padding: 0 24px; overflow-x: auto; scrollbar-width: none; gap: 4px; }
+    .catbar::-webkit-scrollbar { display: none; }
+    .citem { display: flex; align-items: center; gap: 6px; padding: 14px 20px; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #333; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; font-family: 'Montserrat', sans-serif; }
+    .citem .ci { font-size: 18px; }
+    .citem:hover, .citem.on { color: #000; border-bottom-color: #ee5f73; }
+
+    /* ----- HERO (Aditya MINIMAL) ----- */
+    .hero { position: relative; width: 100%; height: 380px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: linear-gradient(145deg, #fafafa 0%, #eaeaea 100%); }
+    .hero img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.1; mix-blend-mode: multiply; }
+    .hero-cnt { position: relative; z-index: 2; max-width: 700px; padding: 0 20px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ee5f73; margin-bottom: 12px; }
+    .hero-h1 { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 800; color: #000; line-height: 1.1; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .hero-sub { font-size: 16px; color: #555; margin-bottom: 28px; font-weight: 300; }
+    .hero-cta { display: inline-flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .cta-main { background: #000; color: #fff; padding: 14px 42px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: none; font-family: 'Montserrat', sans-serif; transition: all 0.2s; border-radius: 30px; }
+    .cta-main:hover { background: #ee5f73; }
+    .cta-sec { background: transparent; color: #000; padding: 13px 40px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: 1px solid #ccc; font-family: 'Montserrat', sans-serif; transition: all 0.2s; border-radius: 30px; }
+    .cta-sec:hover { border-color: #000; }
+
+    /* ----- CATEGORY PROMO TILES (Aditya) ----- */
+    .promo-row { max-width: 1440px; margin: 30px auto 20px; padding: 0 24px; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .promo-card { background: #fafafa; padding: 24px 12px; text-align: center; cursor: pointer; transition: all 0.2s; border: 1px solid #f0f0f0; border-radius: 8px; }
+    .promo-card:hover { background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.05); transform: translateY(-2px); }
+    .promo-card .pic { font-size: 32px; margin-bottom: 8px; }
+    .promo-card .ptitle { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #000; margin-bottom: 4px; font-family: 'Montserrat', sans-serif; }
+    .promo-card .psub { font-size: 12px; color: #ee5f73; font-weight: 500; }
+
+    /* ----- FILTER & PRODUCT LAYOUT (ADVANCED) ----- */
+    .product-layout { max-width: 1440px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 280px 1fr; gap: 30px; }
+    .filter-panel { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 20px; align-self: start; }
+    .filter-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .filter-section { margin-bottom: 24px; border-bottom: 1px solid #f0f0f0; padding-bottom: 16px; }
+    .filter-section h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: #333; text-transform: uppercase; }
+    .price-range { display: flex; gap: 8px; align-items: center; }
+    .price-range input { width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 30px; text-align: center; font-size: 13px; }
+    .price-range span { color: #888; }
+    .brand-filter { max-height: 200px; overflow-y: auto; }
+    .brand-filter label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; cursor: pointer; }
+    .brand-filter input { width: 16px; height: 16px; accent-color: #ee5f73; }
+    .rating-filter select { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 30px; font-size: 13px; }
+    .filter-actions { display: flex; gap: 10px; margin-top: 10px; }
+    .filter-actions button { flex: 1; padding: 10px; border: none; border-radius: 30px; font-weight: 600; font-size: 12px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .btn-apply { background: #000; color: #fff; }
+    .btn-apply:hover { background: #ee5f73; }
+    .btn-clear { background: #f5f5f5; color: #333; border: 1px solid #ddd; }
+    .btn-clear:hover { background: #e0e0e0; }
+    .mobile-filter-toggle { display: none; background: #f5f5f5; padding: 10px; text-align: center; border-radius: 30px; font-weight: 600; cursor: pointer; margin: 0 24px 16px; }
+
+    .right-col { width: 100%; }
+    .toolbar { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; padding: 0 0 16px; border-bottom: 1px solid #f0f0f0; margin-bottom: 20px; }
+    .tb-title { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; margin-right: auto; }
+    .tb-count { font-size: 12px; color: #999; }
+    .sort-dd { padding: 8px 16px; border: 1px solid #ddd; font-size: 12.5px; border-radius: 30px; }
+
+    .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+
+    /* ----- PRODUCT CARD (unchanged) ----- */
+    .pcard { background: #fff; cursor: pointer; display: flex; flex-direction: column; position: relative; overflow: hidden; transition: box-shadow 0.3s; border-radius: 8px; }
+    .pcard:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .pcard-img-wrap { position: relative; width: 100%; padding-top: 133%; overflow: hidden; background: #f5f5f5; border-radius: 8px 8px 0 0; }
+    .pcard-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .pcard:hover .pcard-img-wrap img { transform: scale(1.05); }
+    .pbadge { position: absolute; top: 10px; left: 10px; background: #ee5f73; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; letter-spacing: 0.5px; border-radius: 30px; z-index: 2; }
+    .p-wl { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: none; z-index: 2; }
+    .pcard:hover .p-wl, .p-wl.on { opacity: 1; }
+    .p-wl.on { background: #ffe6e9; color: #ee5f73; }
+    .p-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 15px; opacity: 0; transition: opacity 0.3s; height: 40%; }
+    .pcard:hover .p-overlay { opacity: 1; }
+    .p-atc { background: #fff; color: #000; border: none; padding: 12px 0; width: calc(100% - 30px); font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 30px; transform: translateY(8px); transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .pcard:hover .p-atc { transform: translateY(0); }
+    .p-atc:hover { background: #ee5f73; color: #fff; }
+    .pinfo { padding: 12px 12px 16px; background: #fff; }
+    .pinfo-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #888; margin-bottom: 4px; }
+    .pinfo-name { font-size: 14px; font-weight: 400; color: #1d1d1d; line-height: 1.4; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 6px; }
+    .pinfo-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .p-now { font-size: 16px; font-weight: 700; color: #000; }
+    .p-was { font-size: 13px; color: #bbb; text-decoration: line-through; }
+    .p-disc { font-size: 13px; font-weight: 700; color: #ee5f73; }
+    .pinfo-rat { display: flex; align-items: center; gap: 6px; }
+    .rat-box { display: inline-flex; align-items: center; gap: 3px; background: #f5f5f5; padding: 3px 8px; border-radius: 30px; font-size: 11px; font-weight: 700; color: #444; }
+
+    /* ----- RECENTLY VIEWED (HORIZONTAL) ----- */
+    .recent-section { max-width: 1440px; margin: 30px auto 20px; padding: 0 24px; }
+    .recent-title { font-size: 18px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.5px; }
+    .recent-grid { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+    .recent-card { flex: 0 0 140px; cursor: pointer; }
+    .recent-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+    .recent-card .recent-name { font-size: 12px; margin-top: 5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ----- DETAIL PAGE EXTENSIONS ----- */
+    .detail-extras { margin-top: 40px; }
+    .you-may-like h3, .reviews-section h3 { font-size: 20px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; }
+    .you-may-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+    .review-card { background: #fafafa; padding: 16px; border-radius: 12px; margin-bottom: 12px; }
+    .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .review-stars { color: #ee5f73; font-weight: 700; }
+    .review-author { font-weight: 600; color: #333; }
+    .review-date { font-size: 11px; color: #999; }
+    .review-text { font-size: 14px; line-height: 1.5; }
+    .add-review { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+    .add-review h4 { font-size: 16px; margin-bottom: 12px; }
+    .add-review select, .add-review textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 30px; margin-bottom: 12px; font-family: inherit; }
+    .add-review textarea { border-radius: 12px; resize: vertical; }
+    .add-review button { background: #000; color: #fff; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 700; cursor: pointer; }
+
+    /* ----- CART & WISHLIST (same as before) ----- */
+    .cart-outer { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+    .page-ttl { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 20px; }
+    .cart-grid { display: grid; grid-template-columns: 1fr 360px; gap: 20px; align-items: start; }
+    .cart-box { border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; }
+    .citem-row { display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; padding: 18px; border-bottom: 1px solid #f0f0f0; align-items: start; }
+    .ci-img-box { width: 100px; height: 130px; overflow: hidden; background: #f5f5f5; border-radius: 6px; }
+    .ci-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .ci-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #888; margin-bottom: 3px; }
+    .ci-name { font-size: 14px; font-weight: 400; color: #000; margin-bottom: 8px; }
+    .ci-prc { font-size: 16px; font-weight: 700; }
+    .ci-mrp { font-size: 12px; color: #bbb; text-decoration: line-through; margin-left: 6px; }
+    .qty-ctrl { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 30px; overflow: hidden; }
+    .qty-ctrl button { width: 32px; height: 32px; border: none; background: #fff; cursor: pointer; font-size: 16px; font-weight: 600; }
+    .qty-ctrl button:hover { background: #f0f0f0; }
+    .qty-ctrl span { width: 36px; height: 32px; border-left: 1px solid #ddd; border-right: 1px solid #ddd; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .ci-rm-btn { background: none; border: none; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #999; cursor: pointer; }
+    .ci-rm-btn:hover { color: #ee5f73; }
+    .ord-summary { border: 1px solid #eaeaea; padding: 24px; border-radius: 8px; background: #fafafa; }
+    .os-title { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #333; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+    .os-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 12px; color: #333; }
+    .os-row.total { font-size: 18px; font-weight: 700; color: #000; border-top: 1px solid #ddd; padding-top: 14px; margin-top: 6px; }
+    .os-save { background: #f1f9f1; padding: 10px 14px; font-size: 13px; font-weight: 600; color: #2d7a45; border-radius: 6px; margin-bottom: 18px; }
+
+    /* ----- ULTIMATE CHECKOUT (ADDRESS BOOK + COUPON + PAYMENT) ----- */
+    .checkout-outer { max-width: 1100px; margin: 0 auto; padding: 20px 24px 48px; }
+    .checkout-steps { display: flex; justify-content: space-between; margin-bottom: 30px; padding: 10px 0; border-bottom: 2px solid #eee; }
+    .step { display: flex; align-items: center; gap: 10px; color: #999; }
+    .step.active { color: #000; font-weight: 700; }
+    .step .step-num { width: 28px; height: 28px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .step.active .step-num { background: #ee5f73; color: #fff; }
+
+    .checkout-grid { display: grid; grid-template-columns: 1fr 340px; gap: 30px; align-items: start; }
+    .checkout-left { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; padding: 24px; }
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title button { background: #000; color: #fff; border: none; padding: 8px 16px; border-radius: 30px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+    .address-book { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .address-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .address-card.selected { border-color: #ee5f73; background: #fef5f6; }
+    .address-card input[type="radio"] { width: 18px; height: 18px; accent-color: #ee5f73; }
+    .address-details { flex: 1; font-size: 13px; line-height: 1.5; }
+    .address-details strong { display: block; }
+
+    .address-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; display: none; } /* hidden by default, shown when "Add new" */
+    .address-form.show { display: grid; }
+    .full-width { grid-column: span 2; }
+    .address-form input, .address-form select { width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 30px; font-size: 14px; outline: none; transition: border 0.2s; }
+    .address-form input:focus, .address-form select:focus { border-color: #000; }
+
+    .coupon-section { display: flex; gap: 10px; margin-bottom: 25px; padding: 15px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .coupon-section input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 30px; font-size: 14px; outline: none; }
+    .coupon-section button { background: #000; color: #fff; border: none; padding: 12px 24px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .coupon-section button:hover { background: #ee5f73; }
+
+    .payment-methods { margin-top: 10px; }
+    .payment-option { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
+    .payment-option:hover { border-color: #ee5f73; background: #fef5f6; }
+    .payment-option.selected { border-color: #ee5f73; background: #fef5f6; box-shadow: 0 2px 8px rgba(238,95,115,0.1); }
+    .payment-option input[type="radio"] { width: 18px; height: 18px; accent-color: #ee5f73; }
+    .payment-option .pay-icon { font-size: 24px; }
+    .payment-option .pay-name { font-weight: 700; flex: 1; }
+
+    .payment-detail-fields { margin: 20px 0; padding: 20px; background: #fafafa; border-radius: 12px; border: 1px solid #eee; }
+    .payment-detail-fields h4 { font-size: 14px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; font-weight: 600; text-transform: uppercase; }
+    .form-group input, .form-group select { width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 30px; font-size: 14px; outline: none; background: #fff; }
+
+    .place-order-btn { width: 100%; background: #ee5f73; color: #fff; border: none; padding: 16px; font-size: 16px; font-weight: 700; text-transform: uppercase; border-radius: 40px; cursor: pointer; margin-top: 20px; transition: background 0.2s; }
+    .place-order-btn:hover { background: #c44a5c; }
+
+    .order-summary-side { background: #fafafa; border: 1px solid #eaeaea; border-radius: 12px; padding: 24px; align-self: start; }
+    .order-summary-side .os-row { font-size: 14px; }
+    .order-summary-side .os-row.total { font-size: 16px; }
+
+    /* OTP modal */
+    #otpModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10001; align-items: center; justify-content: center; }
+    #otpModal.show { display: flex; }
+    .otp-box { background: #fff; padding: 30px; border-radius: 16px; text-align: center; width: 340px; }
+    .otp-box h3 { margin-bottom: 20px; }
+    .otp-inputs { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
+    .otp-inputs input { width: 45px; height: 45px; text-align: center; font-size: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    .otp-submit { background: #000; color: #fff; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 700; cursor: pointer; width: 100%; }
+
+    /* order confirmation & tracking */
+    .confirmation-box { background: #f9f9f9; border: 1px solid #eaeaea; border-radius: 16px; padding: 40px; text-align: center; max-width: 600px; margin: 0 auto; }
+    .confirmation-box .success-icon { font-size: 80px; color: #2d7a45; margin-bottom: 20px; }
+    .confirmation-box h2 { font-size: 28px; margin-bottom: 10px; }
+    .order-detail { background: #fff; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: left; }
+
+    .tracking-timeline { max-width: 600px; margin: 30px auto; padding: 20px; background: #fff; border-radius: 12px; border: 1px solid #eee; }
+    .tracking-step { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+    .tracking-dot { width: 16px; height: 16px; border-radius: 50%; background: #ddd; margin-top: 4px; }
+    .tracking-dot.completed { background: #2d7a45; }
+    .tracking-dot.active { background: #ee5f73; box-shadow: 0 0 0 3px rgba(238,95,115,0.2); }
+    .tracking-content { flex: 1; }
+    .tracking-content .time { font-size: 12px; color: #999; }
+
+    .pay-btn { width: 100%; height: 52px; background: #000; color: #fff; border: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 30px; transition: background 0.2s; }
+    .pay-btn:hover { background: #ee5f73; }
+
+    /* ----- EMPTY STATES, MODAL, FOOTER (unchanged) ----- */
+    .empty-outer { max-width: 1440px; margin: 0 auto; padding: 20px 24px; }
+    .empty-box { border: 1px solid #eaeaea; text-align: center; padding: 80px 20px; border-radius: 12px; background: #fff; }
+    .empty-ic { font-size: 80px; opacity: 0.2; margin-bottom: 20px; }
+    .empty-box h3 { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .empty-box p { font-size: 14px; color: #999; margin-bottom: 28px; }
+    .empty-btn { background: #000; color: #fff; border: none; padding: 14px 40px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border-radius: 30px; transition: background 0.2s; }
+    .empty-btn:hover { background: #ee5f73; }
+    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+    #modal.on { display: flex; }
+    .mbox { background: #fff; width: 400px; max-width: 95vw; border-radius: 12px; overflow: hidden; }
+    .mbox-r { padding: 32px; position: relative; }
+    .m-close { position: absolute; top: 14px; right: 14px; background: none; border: none; font-size: 22px; cursor: pointer; color: #aaa; }
+    .m-close:hover { color: #000; }
+    .m-tabs { display: flex; border-bottom: 2px solid #f0f0f0; margin-bottom: 24px; }
+    .m-tab { padding: 10px 0; margin-right: 28px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #bbb; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+    .m-tab.on { color: #000; border-bottom-color: #ee5f73; }
+    .mf { display: none; }
+    .mf.on { display: block; }
+    .mf input { width: 100%; height: 46px; border: 1px solid #e0e0e0; padding: 0 16px; font-size: 14px; outline: none; margin-bottom: 14px; border-radius: 30px; }
+    .mf input:focus { border-color: #000; }
+    .mf .mbtn { width: 100%; height: 48px; background: #000; color: #fff; border: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 30px; }
+    .mf .mbtn:hover { background: #ee5f73; }
+    .m-or { text-align: center; color: #ccc; font-size: 12px; letter-spacing: 2px; margin: 16px 0; position: relative; }
+    .m-or::before, .m-or::after { content: ''; position: absolute; top: 50%; width: 36%; height: 1px; background: #eee; }
+    .guest-btn { width: 100%; height: 46px; background: #fff; color: #000; border: 1.5px solid #000; font-size: 13px; font-weight: 700; letter-spacing: 1px; cursor: pointer; border-radius: 30px; }
+    .guest-btn:hover { background: #000; color: #fff; }
+    footer { background: #fafafa; border-top: 1px solid #eee; margin-top: 40px; }
+    .ft-top { max-width: 1440px; margin: 0 auto; padding: 48px 24px 32px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; border-bottom: 1px solid #eee; }
+    .ft-brand .ft-logo { font-size: 28px; font-weight: 800; color: #000; cursor: pointer; margin-bottom: 14px; text-transform: uppercase; }
+    .ft-brand p { font-size: 13px; color: #777; line-height: 1.6; max-width: 250px; margin-bottom: 20px; }
+    .ft-soc { display: flex; gap: 12px; }
+    .ft-si { width: 38px; height: 38px; border: 1px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+    .ft-si:hover { border-color: #ee5f73; color: #ee5f73; }
+    .ft-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #333; margin-bottom: 18px; }
+    .ft-col ul { list-style: none; }
+    .ft-col li { font-size: 13px; color: #666; margin-bottom: 10px; cursor: pointer; }
+    .ft-col li:hover { color: #000; }
+    .ft-bottom { max-width: 1440px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; color: #888; font-size: 12px; }
+    .ft-bottom a { color: #666; text-decoration: none; margin-left: 16px; }
+    .ft-bottom a:hover { color: #000; }
+    #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(10px); background: #000; color: #fff; padding: 14px 30px; font-size: 14px; z-index: 99999; opacity: 0; transition: all 0.3s; border-radius: 40px; white-space: nowrap; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) { .product-layout { grid-template-columns: 1fr; } .filter-panel { display: none; } .mobile-filter-toggle { display: block; } .checkout-grid { grid-template-columns: 1fr; } .ft-top { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .pgrid { grid-template-columns: repeat(2,1fr); } .hero-h1 { font-size: 36px; } .promo-row { grid-template-columns: repeat(2,1fr); } .ft-top { grid-template-columns: 1fr; } .hdr-nav .hico .hl { display: none; } .address-form { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+<div class="top-strip">🎁 <strong>FREE SHIPPING</strong> on orders above ₹599 &nbsp;|&nbsp; Use code <strong>Aditya200</strong> for extra ₹200 off &nbsp;|&nbsp; 30-day returns</div>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="logo" onclick="go('home')">Aditya</div>
+    <div class="hdr-srch">
+      <input type="text" id="srchIn" placeholder="Search for brands, products...">
+      <button onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
+    </div>
+    <div class="hdr-nav">
+      <button class="signin-btn" id="signinBtn" onclick="openModal()">SIGN IN</button>
+      <div class="user-row" id="userRow" style="display:none">
+        <span class="uname-lbl" id="uLbl">User</span>
+        <button class="signout-btn" onclick="doLogout()">SIGN OUT</button>
+      </div>
+      <div class="hico" onclick="go('wish')" style="position:relative"><span class="hi">🤍</span><span class="hl">WISHLIST</span><span class="hbadge" id="wCnt">0</span></div>
+      <div class="hico" onclick="go('cart')" style="position:relative"><span class="hi">🛍️</span><span class="hl">BAG</span><span class="hbadge" id="cCnt">0</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="catbar">
+  <div class="catbar-in">
+    <div class="citem on" data-cat="all" onclick="setCat(this)"><span class="ci">🏠</span>All</div>
+    <div class="citem" data-cat="makeup" onclick="setCat(this)"><span class="ci">💄</span>Makeup</div>
+    <div class="citem" data-cat="skincare" onclick="setCat(this)"><span class="ci">🧴</span>Skincare</div>
+    <div class="citem" data-cat="haircare" onclick="setCat(this)"><span class="ci">💇</span>Haircare</div>
+    <div class="citem" data-cat="fragrance" onclick="setCat(this)"><span class="ci">🌸</span>Fragrance</div>
+    <div class="citem" data-cat="bath" onclick="setCat(this)"><span class="ci">🛁</span>Bath & Body</div>
+    <div class="citem" data-cat="men" onclick="setCat(this)"><span class="ci">👨</span>Men's</div>
+    <div class="citem" data-cat="tools" onclick="setCat(this)"><span class="ci">🔧</span>Tools</div>
+  </div>
+</div>
+
+<div id="page"></div>
+
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand"><div class="ft-logo" onclick="go('home')">Aditya</div><p>India's most stylish destination – fashion, beauty & lifestyle curated for you.</p><div class="ft-soc"><div class="ft-si" onclick="window.open('https://instagram.com','_blank')">📷</div><div class="ft-si" onclick="window.open('https://facebook.com','_blank')">📘</div><div class="ft-si" onclick="window.open('https://youtube.com','_blank')">📺</div><div class="ft-si" onclick="window.open('https://twitter.com','_blank')">🐦</div></div></div>
+    <div class="ft-col"><h4>Help</h4><ul><li onclick="showToast('📞 1800-XXX-XXXX (24x7)')">Customer Care</li><li onclick="showToast('🚚 Free shipping above ₹599')">Shipping</li><li onclick="showToast('↩️ 30 days returns')">Returns</li><li onclick="showToast('❓ FAQ')">FAQ</li></ul></div>
+    <div class="ft-col"><h4>Company</h4><ul><li onclick="showToast('About Aditya')">About Us</li><li onclick="showToast('careers@Aditya.com')">Careers</li><li onclick="showToast('Press & Media')">Press</li><li onclick="showToast('Sell on Aditya')">Sell With Us</li></ul></div>
+    <div class="ft-col"><h4>Legal</h4><ul><li onclick="showToast('Privacy Policy')">Privacy</li><li onclick="showToast('Terms of Use')">Terms</li><li onclick="showToast('Cookie Policy')">Cookies</li><li onclick="showToast('Sitemap')">Sitemap</li></ul></div>
+  </div>
+  <div class="ft-bottom"><span>© 2024 Aditya Fashion Pvt. Ltd. All Rights Reserved.</span><span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></span></div>
+</footer>
+
+<!-- MODALS -->
+<div id="modal"><div class="mbox"><div class="mbox-r"><button class="m-close" onclick="closeModal()">✕</button><div class="m-tabs"><div class="m-tab on" onclick="mTab('login',this)">Sign In</div><div class="m-tab" onclick="mTab('reg',this)">Register</div></div><div class="mf on" id="loginF"><input type="text" id="lUser" placeholder="Username"><input type="password" id="lPass" placeholder="Password"><button class="mbtn" onclick="doLogin()">SIGN IN</button><div class="m-or">OR</div><button class="guest-btn" onclick="doGuest()">CONTINUE AS GUEST</button></div><div class="mf" id="regF"><input type="text" id="rUser" placeholder="Choose a username"><input type="email" id="rEmail" placeholder="Email address"><input type="password" id="rPass" placeholder="Create password"><button class="mbtn" onclick="doRegister()">CREATE ACCOUNT</button></div></div></div></div>
+
+<!-- OTP Modal -->
+<div id="otpModal"><div class="otp-box"><h3>Enter OTP</h3><p>We've sent a 6-digit code to your mobile</p><div class="otp-inputs"><input type="text" maxlength="1" oninput="moveNext(this)"><input type="text" maxlength="1" oninput="moveNext(this)"><input type="text" maxlength="1" oninput="moveNext(this)"><input type="text" maxlength="1" oninput="moveNext(this)"><input type="text" maxlength="1" oninput="moveNext(this)"><input type="text" maxlength="1" oninput="moveNext(this)"></div><button class="otp-submit" onclick="verifyOtp()">VERIFY & PAY</button><p style="margin-top:12px;font-size:12px">Static demo: any 6 digits works</p></div></div>
+
+<div id="toast"></div>
+
+<script>
+  // ---------- PRODUCT DATA ----------
+  const DB = [
+    {id:1,name:'Fit Me Matte Foundation',brand:'Maybelline',cat:'makeup',price:599,mrp:799,rat:4.5,revs:12345,img:'https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=600&h=800&fit=crop',desc:'Lightweight matte foundation 30ml, SPF 18. Shade: Natural Buff 128.',model:'Fit Me 128',warranty:'6 Months',del:'Free Delivery by Tomorrow'},
+    {id:2,name:'Absolute Mousse Lipstick',brand:'Lakme',cat:'makeup',price:899,mrp:1099,rat:4.6,revs:8765,img:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&h=800&fit=crop',desc:'Mousse matte finish, 3.7g, shade Pink Fantasy.',model:'Absolute 09',warranty:'6 Months',del:'Free Delivery by Tomorrow'},
+    {id:3,name:'Gentle Skin Cleanser',brand:'Cetaphil',cat:'skincare',price:499,mrp:649,rat:4.8,revs:23456,img:'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600&h=800&fit=crop',desc:'500ml gentle face wash. Non-comedogenic.',model:'Gentle Cleanser 500ml',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:4,name:'Niacinamide 10% + Zinc Serum',brand:'The Ordinary',cat:'skincare',price:599,mrp:799,rat:4.7,revs:15432,img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=800&fit=crop',desc:'30ml high-strength serum for blemishes.',model:'Niacinamide 10%',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:5,name:'Onion Hair Oil',brand:'Mamaearth',cat:'haircare',price:399,mrp:549,rat:4.4,revs:34567,img:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=800&fit=crop',desc:'250ml with Onion Oil & Bhringraj for hair fall control.',model:'Onion Oil 250ml',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:6,name:'Bio Green Apple Shampoo',brand:'Biotique',cat:'haircare',price:299,mrp:399,rat:4.3,revs:9876,img:'https://images.unsplash.com/photo-1585751119414-ef2636f8aede?w=600&h=800&fit=crop',desc:'200ml volumizing shampoo with green apple extract.',model:'Green Apple 200ml',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:7,name:'Good Morning Perfume EDP',brand:'Park Avenue',cat:'fragrance',price:799,mrp:1299,rat:4.5,revs:5432,img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=800&fit=crop',desc:'100ml Eau de Cologne. Fresh woody fragrance.',model:'Good Morning 100ml',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:8,name:'Aloe Vera Body Lotion',brand:'Nivea',cat:'bath',price:299,mrp:399,rat:4.6,revs:23451,img:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&h=800&fit=crop',desc:'400ml 24-hour deep moisture body lotion.',model:'Aloe Vera 400ml',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:9,name:'Fusion5 ProGlide Razor',brand:'Gillette',cat:'men',price:699,mrp:899,rat:4.7,revs:12321,img:'https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&h=800&fit=crop',desc:'5 anti-friction blades with precision trimmer.',model:'Fusion5 ProGlide',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:10,name:'Pro Makeup Brush Set 12pc',brand:'Faces Canada',cat:'tools',price:1299,mrp:1999,rat:4.5,revs:4567,img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=800&fit=crop',desc:'12 professional synthetic brushes.',model:'Pro Brush Set 12pc',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:11,name:'SafeScreen Sunscreen SPF 70',brand:'Lotus Herbals',cat:'skincare',price:449,mrp:599,rat:4.4,revs:7845,img:'https://images.unsplash.com/photo-1567721913486-6585f069b3a?w=600&h=800&fit=crop',desc:'100g matte gel broad spectrum UVA/UVB.',model:'SafeScreen SPF70',warranty:'1 Year',del:'Free Delivery by Tomorrow'},
+    {id:12,name:'Luxe Eyeshadow Palette 20 Shades',brand:'Colorbar',cat:'makeup',price:699,mrp:999,rat:4.3,revs:3456,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&h=800&fit=crop',desc:'20 luxe shades — matte, shimmer & glitter.',model:'Luxe Eye Shadow 01',warranty:'6 Months',del:'Free Delivery by Tomorrow'},
+  ];
+
+  // ---------- USER / LOCALSTORAGE ----------
+  let users = JSON.parse(localStorage.getItem('Aditya_u')) || {};
+  let me = localStorage.getItem('Aditya_me') || null;
+  if (!users._g_) { users._g_ = { p: '', cart: [], wish: [], orders: [], addresses: [] }; saveU(); }
+  // default addresses for demo
+  if (me && users[me] && !users[me].addresses) users[me].addresses = [];
+  function saveU() { localStorage.setItem('Aditya_u', JSON.stringify(users)); }
+  function cart() { return me && users[me] ? users[me].cart || [] : []; }
+  function wish() { return me && users[me] ? users[me].wish || [] : []; }
+  function ords() { return me && users[me] ? users[me].orders || [] : []; }
+  function addresses() { return me && users[me] ? users[me].addresses || [] : []; }
+  function setCart(c) { if (me) { users[me].cart = c; saveU(); } badge(); }
+  function setWish(w) { if (me) { users[me].wish = w; saveU(); } badge(); }
+  function addOrd(o) { if (me) { (users[me].orders = users[me].orders || []).push(o); saveU(); } }
+  function addAddress(a) { if (me) { (users[me].addresses = users[me].addresses || []).push(a); saveU(); } }
+  function disc(p) { return p.mrp ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0; }
+  function fmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function badge() { document.getElementById('cCnt').textContent = cart().reduce((a,i)=>a+(i.qty||1),0); document.getElementById('wCnt').textContent = wish().length; }
+  function showHdr() { const sb=document.getElementById('signinBtn'), ur=document.getElementById('userRow'), ul=document.getElementById('uLbl'); if(me){ sb.style.display='none'; ur.style.display='flex'; ul.textContent=me==='_g_'?'Guest':me; } else { sb.style.display=''; ur.style.display='none'; } badge(); }
+
+  // ---------- UTILS ----------
+  let toastT; function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2800); }
+  function go(v, id) { window.scrollTo(0,0); if(v==='home') renderHome(); else if(v==='detail') renderDetail(id); else if(v==='cart') renderCart(); else if(v==='wish') renderWish(); else if(v==='orders') renderOrders(); else if(v==='checkout') renderCheckout(); else if(v==='confirmation') renderOrderConfirmation(id); else if(v==='track') renderTracking(id); }
+
+  // ---------- CATEGORY & FILTER (simplified, keep as before) ----------
+  let curCat = 'all', curSort = '';
+  function setCat(el) { document.querySelectorAll('.citem').forEach(c=>c.classList.remove('on')); el.classList.add('on'); curCat = el.dataset.cat; resetFilters(); renderHome(); }
+  let filterState = { priceMin: 0, priceMax: 2000, brands: [], minRating: 0 };
+  let allBrands = [...new Set(DB.map(p => p.brand))].sort();
+  let globalMinPrice = Math.min(...DB.map(p => p.price));
+  let globalMaxPrice = Math.max(...DB.map(p => p.price));
+  filterState.priceMin = globalMinPrice; filterState.priceMax = globalMaxPrice;
+  function resetFilters() { filterState = { priceMin: globalMinPrice, priceMax: globalMaxPrice, brands: [], minRating: 0 }; }
+  function filtered() {
+    let l = [...DB]; if (curCat !== 'all') l = l.filter(p => p.cat === curCat);
+    const q = (document.getElementById('srchIn') || {}).value || '';
+    if (q.trim()) l = l.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.brand.toLowerCase().includes(q.toLowerCase()));
+    l = l.filter(p => p.price >= filterState.priceMin && p.price <= filterState.priceMax);
+    if (filterState.brands.length) l = l.filter(p => filterState.brands.includes(p.brand));
+    if (filterState.minRating > 0) l = l.filter(p => p.rat >= filterState.minRating);
+    if (curSort === 'pa') l.sort((a,b) => a.price - b.price);
+    else if (curSort === 'pd') l.sort((a,b) => b.price - a.price);
+    else if (curSort === 'pop') l.sort((a,b) => b.revs - a.revs);
+    else if (curSort === 'rat') l.sort((a,b) => b.rat - a.rat);
+    return l;
+  }
+  function applyFilters() {
+    filterState.priceMin = parseInt(document.getElementById('priceMin').value) || globalMinPrice;
+    filterState.priceMax = parseInt(document.getElementById('priceMax').value) || globalMaxPrice;
+    filterState.brands = [...document.querySelectorAll('.brand-filter input:checked')].map(cb => cb.value);
+    filterState.minRating = parseInt(document.getElementById('minRating').value) || 0;
+    renderHome();
+  }
+  function clearFilters() { resetFilters(); renderHome(); }
+
+  // ---------- RECENTLY VIEWED ----------
+  let recentViewed = JSON.parse(localStorage.getItem('Aditya_recent')) || [];
+  function addRecentView(pid) { recentViewed = recentViewed.filter(id => id !== pid); recentViewed.unshift(pid); if (recentViewed.length > 8) recentViewed.pop(); localStorage.setItem('Aditya_recent', JSON.stringify(recentViewed)); }
+  function renderRecent() {
+    if (!recentViewed.length) return '';
+    let html = '<div class="recent-section"><div class="recent-title">Recently Viewed</div><div class="recent-grid">';
+    recentViewed.forEach(id => { let p = DB.find(x => x.id === id); if (p) html += `<div class="recent-card" onclick="go('detail',${p.id})"><img src="${p.img}" alt="${p.name}"><div class="recent-name">${p.name}</div></div>`; });
+    html += '</div></div>'; return html;
+  }
+
+  // ---------- REVIEWS ----------
+  let prodReviews = JSON.parse(localStorage.getItem('Aditya_reviews')) || {};
+  function saveReviews() { localStorage.setItem('Aditya_reviews', JSON.stringify(prodReviews)); }
+  function getReviews(pid) { return prodReviews[pid] || []; }
+  function addReview(pid, rating, comment, author) { if (!prodReviews[pid]) prodReviews[pid] = []; prodReviews[pid].push({ rating: parseInt(rating), comment, author, date: new Date().toLocaleDateString('en-IN') }); saveReviews(); }
+
+  // ---------- RENDER HOME (unchanged) ----------
+  function renderHome() {
+    const list = filtered(), wIds = wish().map(w => w.id);
+    const heroPromo = `<div class="hero"><div class="hero-bg"></div><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&auto=format" alt=""><div class="hero-cnt"><div class="hero-eyebrow">SUMMER '24</div><div class="hero-h1">FRESH FINDS<br>FOR YOU</div><div class="hero-sub">Up to 50% off on top brands + extra 10% off</div><div class="hero-cta"><button class="cta-main" onclick="showToast('Exploring collections!')">SHOP NOW</button><button class="cta-sec" onclick="document.querySelector('[data-cat=skincare]').click()">SKINCARE</button></div></div></div><div class="promo-row"><div class="promo-card" onclick="document.querySelector('[data-cat=makeup]').click()"><div class="pic">💄</div><div class="ptitle">Makeup</div><div class="psub">Min. 40% off</div></div><div class="promo-card" onclick="document.querySelector('[data-cat=skincare]').click()"><div class="pic">🧴</div><div class="ptitle">Skincare</div><div class="psub">Buy 2 Get 1</div></div><div class="promo-card" onclick="document.querySelector('[data-cat=fragrance]').click()"><div class="pic">🌸</div><div class="ptitle">Fragrance</div><div class="psub">Luxury picks</div></div><div class="promo-card" onclick="document.querySelector('[data-cat=haircare]').click()"><div class="pic">💇</div><div class="ptitle">Haircare</div><div class="psub">Up to 30% off</div></div></div>`;
+    const filterPanel = `<div class="mobile-filter-toggle" onclick="document.querySelector('.filter-panel').classList.toggle('mobile-show')">🔍 FILTER</div><div class="filter-panel"><div class="filter-title">FILTERS</div><div class="filter-section"><h4>Price (₹)</h4><div class="price-range"><input type="number" id="priceMin" min="${globalMinPrice}" max="${globalMaxPrice}" value="${filterState.priceMin}" step="10"> <span>—</span><input type="number" id="priceMax" min="${globalMinPrice}" max="${globalMaxPrice}" value="${filterState.priceMax}" step="10"></div></div><div class="filter-section"><h4>Brand</h4><div class="brand-filter">${allBrands.map(b => `<label><input type="checkbox" value="${b}" ${filterState.brands.includes(b)?'checked':''}> ${b}</label>`).join('')}</div></div><div class="filter-section"><h4>Minimum Rating</h4><select id="minRating"><option value="0" ${filterState.minRating===0?'selected':''}>Any</option><option value="4" ${filterState.minRating===4?'selected':''}>4★ & above</option><option value="3" ${filterState.minRating===3?'selected':''}>3★ & above</option></select></div><div class="filter-actions"><button class="btn-apply" onclick="applyFilters()">APPLY</button><button class="btn-clear" onclick="clearFilters()">CLEAR</button></div></div>`;
+    const rightCol = `<div class="right-col"><div class="toolbar"><div class="tb-title">${curCat==='all'?'All Products':curCat.charAt(0).toUpperCase()+curCat.slice(1)}</div><span class="tb-count">${list.length} items</span><select class="sort-dd" id="sortSel" onchange="curSort=this.value;renderHome()"><option value="">Sort: Recommended</option><option value="pop">Popularity</option><option value="rat">Top Rated</option><option value="pa">Price: Low to High</option><option value="pd">Price: High to Low</option></select></div><div class="pgrid-wrap"><div class="pgrid">${list.length===0 ? `<div style="grid-column:1/-1;background:#fff;text-align:center;padding:80px;"><div style="font-size:60px;opacity:0.2">🔍</div><h3 style="font-size:18px;margin:10px 0">No products found</h3><p>Try another filter</p></div>` : list.map(p=>{ const d=disc(p); return `<div class="pcard" onclick="go('detail',${p.id})">${d>=20?`<div class="pbadge">${d}% OFF</div>`:''}<button class="p-wl ${wIds.includes(p.id)?'on':''}" onclick="event.stopPropagation();toggleWish(${p.id})">${wIds.includes(p.id)?'❤️':'🤍'}</button><div class="pcard-img-wrap"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="p-overlay"><button class="p-atc" onclick="event.stopPropagation();addCart(${p.id})">ADD TO BAG</button></div></div><div class="pinfo"><div class="pinfo-brand">${p.brand}</div><div class="pinfo-name">${p.name}</div><div class="pinfo-price"><span class="p-now">${fmt(p.price)}</span>${p.mrp?`<span class="p-was">${fmt(p.mrp)}</span>`:''}${d?`<span class="p-disc">${d}% off</span>`:''}</div><div class="pinfo-rat"><span class="rat-box">★ ${p.rat}</span><span class="rat-cnt-s">(${p.revs.toLocaleString()})</span></div></div></div>`; }).join('')}</div></div>${renderRecent()}</div>`;
+    document.getElementById('page').innerHTML = heroPromo + `<div class="product-layout">${filterPanel}${rightCol}</div>`;
+    if (document.getElementById('sortSel')) document.getElementById('sortSel').value = curSort;
+  }
+
+  // ---------- RENDER DETAIL (unchanged) ----------
+  function renderDetail(id) {
+    const p = DB.find(x => x.id === id); if (!p) return;
+    addRecentView(id); const d = disc(p), inW = wish().some(w => w.id === id);
+    const related = DB.filter(x => x.cat === p.cat && x.id !== id).sort(()=>0.5-Math.random()).slice(0,4);
+    const reviews = getReviews(id);
+    document.getElementById('page').innerHTML = `<div class="det-outer"><div class="back-btn" onclick="go('home')" style="margin-bottom:20px;display:inline-block;cursor:pointer;font-weight:600">← Back</div><div class="det-grid"><div class="det-imgs-wrap"><div class="det-thumbs-col"><div class="det-th on"><img src="${p.img}" alt=""></div></div><div class="det-main-img"><img src="${p.img}" alt="${p.name}"></div></div><div class="det-info"><div class="det-brand-lbl">${p.brand}</div><h1 class="det-name">${p.name}</h1><div class="det-rat-row"><span class="rat-box">★ ${p.rat}</span><span>${p.revs.toLocaleString()} ratings</span></div><div class="det-price-row"><span class="det-now">${fmt(p.price)}</span>${p.mrp?`<span class="det-was">${fmt(p.mrp)}</span>`:''}${d?`<span class="det-disc">${d}% off</span>`:''}</div>${p.mrp?`<div class="det-save">You save ${fmt(p.mrp-p.price)}</div>`:''}<div class="det-offers"><h4>Offers</h4><div class="off-line"><span class="off-dot"></span>10% off on HDFC cards</div><div class="off-line"><span class="off-dot"></span>Use code Aditya200 → extra ₹200 off</div></div><div class="det-del">🚚 <b>${p.del}</b> • 30-day returns</div><div class="det-btns"><button class="dbtn dbtn-bag" onclick="addCart(${p.id})">ADD TO BAG</button><button class="dbtn dbtn-buy" onclick="buyNow(${p.id})">BUY NOW</button><button class="dbtn dbtn-wl" id="wBtn" onclick="toggleWish(${p.id});this.innerHTML=wish().some(w=>w.id===${p.id})?'❤️ WISHLISTED':'🤍 WISHLIST'">${inW?'❤️ WISHLISTED':'🤍 WISHLIST'}</button></div><div class="det-spec-sec"><h3>Details</h3><div>${p.desc}</div></div></div></div><div class="detail-extras"><div class="you-may-like"><h3>You may also like</h3><div class="you-may-grid">${related.map(r=>`<div class="pcard" onclick="go('detail',${r.id})"><div class="pcard-img-wrap"><img src="${r.img}" alt=""></div><div class="pinfo"><div class="pinfo-brand">${r.brand}</div><div class="pinfo-name">${r.name}</div><div class="p-now">${fmt(r.price)}</div></div></div>`).join('')}</div></div><div class="reviews-section"><h3>Customer Reviews</h3>${reviews.map(r=>`<div class="review-card"><div class="review-header"><span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><span class="review-author">${r.author}</span><span class="review-date">${r.date}</span></div><div class="review-text">${r.comment}</div></div>`).join('')||'<p>No reviews yet. Be the first!</p>'}</div><div class="add-review"><h4>Write a review</h4><select id="reviewRating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><textarea id="reviewText" placeholder="Share your experience..." rows="3"></textarea><button onclick="submitReview(${p.id})">SUBMIT</button></div></div></div>`;
+  }
+  function submitReview(pid) { if (!me) { openModal(); return; } const rating = document.getElementById('reviewRating').value; const comment = document.getElementById('reviewText').value.trim(); if (!comment) { showToast('Please write something'); return; } addReview(pid, rating, comment, me === '_g_' ? 'Guest' : me); showToast('Review added!'); renderDetail(pid); }
+
+  // ---------- CART FUNCTIONS ----------
+  function addCart(id) { if(!me){openModal();return;} const p=DB.find(x=>x.id===id); if(!p)return; const c=cart(), ex=c.find(i=>i.id===id); ex?ex.qty=(ex.qty||1)+1:c.push({...p,qty:1}); setCart(c); showToast('✓ Added to bag — '+p.name); }
+  function buyNow(id) { addCart(id); go('cart'); }
+  function renderCart() {
+    const c=cart(); if(!c.length){ document.getElementById('page').innerHTML=`<div class="empty-outer"><div class="back-btn" onclick="go('home')">← Continue Shopping</div><div class="empty-box"><div class="empty-ic">🛍️</div><h3>Your Bag is Empty</h3><p>Add items to start shopping.</p><button class="empty-btn" onclick="go('home')">EXPLORE PRODUCTS</button></div></div>`; return; }
+    let sub=0,sav=0; const rows=c.map(i=>{const t=i.price*(i.qty||1),m=(i.mrp||i.price)*(i.qty||1); sub+=m; sav+=m-t; return `<div class="citem-row"><div class="ci-img-box"><img src="${i.img}"></div><div><div class="ci-brand">${i.brand}</div><div class="ci-name">${i.name}</div><div><span class="ci-prc">${fmt(i.price)}</span>${i.mrp?`<span class="ci-mrp">${fmt(i.mrp)}</span>`:''}</div><div class="ci-acts"><div class="qty-ctrl"><button onclick="chgQ(${i.id},-1)">−</button><span>${i.qty||1}</span><button onclick="chgQ(${i.id},1)">+</button></div><button class="ci-rm-btn" onclick="rmCart(${i.id})">REMOVE</button></div></div></div>`; }).join('');
+    const tot=sub-sav; document.getElementById('page').innerHTML=`<div class="cart-outer"><div class="page-ttl">My Bag (${c.length} item${c.length>1?'s':''})</div><div class="cart-grid"><div class="cart-box">${rows}</div><div class="ord-summary"><div class="os-title">Order Summary</div><div class="os-row"><span>Subtotal</span><span>${fmt(sub)}</span></div><div class="os-row"><span>Discount</span><span>− ${fmt(sav)}</span></div><div class="os-row"><span>Delivery</span><span>FREE</span></div><div class="os-row total"><span>Total</span><span>${fmt(tot)}</span></div>${sav>0?`<div class="os-save">🎉 You save ${fmt(sav)}!</div>`:''}<button class="pay-btn" onclick="go('checkout')">PROCEED TO CHECKOUT</button></div></div></div>`;
+  }
+  function chgQ(id,d){ const c=cart(), i=c.find(x=>x.id===id); if(i){ i.qty=Math.max(1,(i.qty||1)+d); setCart(c); renderCart(); } }
+  function rmCart(id){ setCart(cart().filter(i=>i.id!==id)); showToast('Removed from bag'); renderCart(); }
+
+  // ---------- CHECKOUT (ADDRESS BOOK + COUPON + PAYMENT) ----------
+  let selectedPayment = 'card';
+  let couponApplied = false;
+  let selectedAddressId = null;
+  let showNewAddressForm = false;
+
+  function renderCheckout() {
+    const c = cart(); if (!c.length) { go('home'); return; }
+    let sub = 0, sav = 0;
+    c.forEach(i => { const t = i.price * (i.qty || 1), m = (i.mrp || i.price) * (i.qty || 1); sub += m; sav += m - t; });
+    let discount = couponApplied ? 200 : 0;
+    const total = sub - sav - discount;
+    const addrList = addresses();
+    if (addrList.length === 0) {
+      // create a default address if none exists
+      const defaultAddr = { id: Date.now(), name: 'Rahul Sharma', phone: '9876543210', pin: '400001', street: '123, Linking Road', city: 'Mumbai', state: 'MH' };
+      addAddress(defaultAddr);
+    }
+
+    document.getElementById('page').innerHTML = `
+      <div class="checkout-outer">
+        <div class="back-btn" onclick="go('cart')" style="margin-bottom:20px;display:inline-block;cursor:pointer;font-weight:600">← Back to Cart</div>
+        <div class="checkout-steps">
+          <div class="step"><span class="step-num">1</span> Cart</div>
+          <div class="step active"><span class="step-num">2</span> Address & Payment</div>
+          <div class="step"><span class="step-num">3</span> Confirmation</div>
+        </div>
+        <div class="checkout-grid">
+          <div class="checkout-left">
+            <div class="section-title">Delivery Address
+              <button onclick="toggleNewAddressForm()">+ Add New</button>
+            </div>
+            <div class="address-book" id="addressBook">
+              ${addrList.map(a => `
+                <div class="address-card ${selectedAddressId === a.id ? 'selected' : ''}" onclick="selectAddress(${a.id})">
+                  <input type="radio" name="address" value="${a.id}" ${selectedAddressId === a.id ? 'checked' : ''}>
+                  <div class="address-details">
+                    <strong>${a.name}</strong> ${a.phone}<br>
+                    ${a.street}, ${a.city} - ${a.pin}<br>
+                    ${a.state}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="address-form ${showNewAddressForm ? 'show' : ''}" id="newAddressForm">
+              <input type="text" placeholder="Full Name" id="newName" value="New User">
+              <input type="text" placeholder="Mobile Number" id="newPhone" value="9988776655">
+              <input type="text" placeholder="Pincode" id="newPin" value="400001" class="full-width">
+              <input type="text" placeholder="Address (House No, Street)" id="newStreet" value="456, New Street" class="full-width">
+              <input type="text" placeholder="City" id="newCity" value="Mumbai">
+              <select id="newState"><option value="MH">Maharashtra</option><option value="DL">Delhi</option></select>
+              <button class="btn-apply" style="grid-column:span 2;" onclick="saveNewAddress()">Save Address</button>
+            </div>
+
+            <div class="coupon-section">
+              <input type="text" id="couponCode" placeholder="Enter coupon code (Aditya200)">
+              <button onclick="applyCoupon()">APPLY</button>
+            </div>
+            <div id="couponMsg" style="font-size:12px;color:#2d7a45;margin-bottom:10px;"></div>
+
+            <div class="section-title">Payment Method</div>
+            <div class="payment-methods">
+              <div class="payment-option ${selectedPayment==='card'?'selected':''}" onclick="selectPayment('card')">
+                <input type="radio" name="payment" value="card" ${selectedPayment==='card'?'checked':''}> <span class="pay-icon">💳</span> <span class="pay-name">Credit / Debit Card</span>
+              </div>
+              <div class="payment-option ${selectedPayment==='upi'?'selected':''}" onclick="selectPayment('upi')">
+                <input type="radio" name="payment" value="upi" ${selectedPayment==='upi'?'checked':''}> <span class="pay-icon">📱</span> <span class="pay-name">UPI (Google Pay, PhonePe)</span>
+              </div>
+              <div class="payment-option ${selectedPayment==='netbanking'?'selected':''}" onclick="selectPayment('netbanking')">
+                <input type="radio" name="payment" value="netbanking" ${selectedPayment==='netbanking'?'checked':''}> <span class="pay-icon">🏦</span> <span class="pay-name">Net Banking</span>
+              </div>
+              <div class="payment-option ${selectedPayment==='cod'?'selected':''}" onclick="selectPayment('cod')">
+                <input type="radio" name="payment" value="cod" ${selectedPayment==='cod'?'checked':''}> <span class="pay-icon">💵</span> <span class="pay-name">Cash on Delivery</span>
+              </div>
+            </div>
+
+            <div class="payment-detail-fields" id="paymentFields"></div>
+
+            <button class="place-order-btn" onclick="placeOrder()">PLACE ORDER • ${fmt(total)}</button>
+          </div>
+
+          <div class="order-summary-side">
+            <div class="os-title">Order Summary</div>
+            <div class="os-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+            <div class="os-row"><span>Discount</span><span>− ${fmt(sav)}</span></div>
+            ${discount ? `<div class="os-row"><span>Coupon (Aditya200)</span><span>− ${fmt(discount)}</span></div>` : ''}
+            <div class="os-row"><span>Delivery</span><span>FREE</span></div>
+            <div class="os-row total"><span>Total</span><span>${fmt(total)}</span></div>
+            <div style="margin-top:15px;font-size:12px;color:#666;">Items: ${c.reduce((a,i)=>a+(i.qty||1),0)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    updatePaymentFields();
+    // if no address selected, select first
+    const addrList2 = addresses();
+    if (addrList2.length > 0 && !selectedAddressId) {
+      selectedAddressId = addrList2[0].id;
+      renderCheckout();
+    }
+  }
+
+  function selectAddress(id) {
+    selectedAddressId = id;
+    renderCheckout();
+  }
+
+  function toggleNewAddressForm() {
+    showNewAddressForm = !showNewAddressForm;
+    renderCheckout();
+  }
+
+  function saveNewAddress() {
+    const name = document.getElementById('newName').value.trim();
+    const phone = document.getElementById('newPhone').value.trim();
+    const pin = document.getElementById('newPin').value.trim();
+    const street = document.getElementById('newStreet').value.trim();
+    const city = document.getElementById('newCity').value.trim();
+    const state = document.getElementById('newState').value;
+    if (!name || !phone || !pin || !street || !city) { showToast('Please fill all fields'); return; }
+    const newAddr = { id: Date.now(), name, phone, pin, street, city, state };
+    addAddress(newAddr);
+    selectedAddressId = newAddr.id;
+    showNewAddressForm = false;
+    renderCheckout();
+    showToast('Address saved');
+  }
+
+  function selectPayment(method) {
+    selectedPayment = method;
+    document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    event.currentTarget.querySelector('input[type="radio"]').checked = true;
+    updatePaymentFields();
+  }
+
+  function updatePaymentFields() {
+    const container = document.getElementById('paymentFields');
+    if (!container) return;
+    let html = '';
+    if (selectedPayment === 'card') {
+      html = `<h4>Enter card details</h4>
+        <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" id="cardNum"></div>
+        <div class="form-row"><div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" id="expiry"></div><div class="form-group"><label>CVV</label><input type="password" placeholder="***" id="cvv"></div></div>
+        <div class="form-group"><label>Name on Card</label><input type="text" placeholder="John Doe" id="cardName"></div>`;
+    } else if (selectedPayment === 'upi') {
+      html = `<h4>Enter UPI ID</h4><div class="form-group"><label>UPI ID (e.g. name@okhdfcbank)</label><input type="text" placeholder="yourname@okhdfcbank" id="upiId"></div>`;
+    } else if (selectedPayment === 'netbanking') {
+      html = `<h4>Select your bank</h4><div class="form-group"><select id="bank"><option value="sbi">State Bank of India</option><option value="hdfc">HDFC Bank</option><option value="icici">ICICI Bank</option><option value="axis">Axis Bank</option></select></div>`;
+    } else if (selectedPayment === 'cod') {
+      html = `<h4>Cash on Delivery</h4><p style="color:#555;">You can pay by cash when your order is delivered. Please keep exact change if possible.</p>`;
+    }
+    container.innerHTML = html;
+  }
+
+  function applyCoupon() {
+    const code = document.getElementById('couponCode').value.trim();
+    if (code === 'Aditya200') {
+      couponApplied = true;
+      document.getElementById('couponMsg').innerText = 'Coupon applied: ₹200 off!';
+      renderCheckout(); // re-render to update total
+    } else {
+      showToast('Invalid coupon code');
+    }
+  }
+
+  function placeOrder() {
+    // Validate address selected
+    if (!selectedAddressId) { showToast('Please select an address'); return; }
+    const addr = addresses().find(a => a.id === selectedAddressId);
+    if (!addr) return;
+
+    if (selectedPayment === 'card') {
+      const num = document.getElementById('cardNum')?.value.trim() || '';
+      const exp = document.getElementById('expiry')?.value.trim() || '';
+      const cvv = document.getElementById('cvv')?.value.trim() || '';
+      if (num.length < 16 || exp.length < 5 || cvv.length < 3) { showToast('Please fill all card details correctly'); return; }
+      document.getElementById('otpModal').classList.add('show');
+    } else if (selectedPayment === 'upi') {
+      const upi = document.getElementById('upiId')?.value.trim() || '';
+      if (!upi.includes('@')) { showToast('Enter a valid UPI ID'); return; }
+      document.getElementById('otpModal').classList.add('show');
+    } else if (selectedPayment === 'netbanking') {
+      document.getElementById('otpModal').classList.add('show');
+    } else if (selectedPayment === 'cod') {
+      finalizeOrder(addr);
+    }
+  }
+
+  function moveNext(input) {
+    if (input.value.length === input.maxLength) {
+      const next = input.parentElement.querySelector('input:not([value=""])') ? null : input.nextElementSibling;
+      if (next) next.focus();
+    }
+  }
+
+  function verifyOtp() {
+    document.getElementById('otpModal').classList.remove('show');
+    const addr = addresses().find(a => a.id === selectedAddressId);
+    finalizeOrder(addr);
+  }
+
+  function finalizeOrder(addr) {
+    const c = cart();
+    if (!c.length) return;
+    let sub = 0, sav = 0;
+    c.forEach(i => { const t = i.price * (i.qty || 1), m = (i.mrp || i.price) * (i.qty || 1); sub += m; sav += m - t; });
+    const discount = couponApplied ? 200 : 0;
+    const total = sub - sav - discount;
+
+    const orderId = Date.now();
+    const order = {
+      id: orderId,
+      items: c.map(i => ({ name: i.name, qty: i.qty || 1, price: i.price })),
+      total: total,
+      subtotal: sub,
+      discount: sav + discount,
+      date: new Date().toLocaleString('en-IN'),
+      payment: selectedPayment,
+      address: { name: addr.name, phone: addr.phone, pin: addr.pin, street: addr.street, city: addr.city, state: addr.state },
+      status: 'Confirmed' // for tracking
+    };
+    addOrd(order);
+    setCart([]);
+    couponApplied = false;
+    selectedAddressId = null;
+    go('confirmation', orderId);
+  }
+
+  function renderOrderConfirmation(orderId) {
+    const order = ords().find(o => o.id === orderId);
+    if (!order) { go('home'); return; }
+    document.getElementById('page').innerHTML = `
+      <div class="empty-outer">
+        <div class="confirmation-box">
+          <div class="success-icon">✅</div>
+          <h2>Order Confirmed!</h2>
+          <p>Thank you for shopping with Aditya</p>
+          <div class="order-detail">
+            <p><strong>Order #${order.id}</strong></p>
+            <p>Total: ${fmt(order.total)}</p>
+            <p>Payment: ${order.payment}</p>
+            <p>Delivery to: ${order.address.name}, ${order.address.pin}</p>
+          </div>
+          <button class="empty-btn" onclick="go('orders')">VIEW MY ORDERS</button>
+          <button class="empty-btn" style="background:#fff;color:#000;border:1px solid #000;margin-left:10px;" onclick="go('home')">CONTINUE SHOPPING</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- ORDER TRACKING ----------
+  function renderTracking(orderId) {
+    const order = ords().find(o => o.id === orderId);
+    if (!order) { go('orders'); return; }
+    // static timeline
+    const steps = [
+      { label: 'Order Confirmed', time: order.date, completed: true },
+      { label: 'Shipped', time: 'In 1-2 days', completed: false, active: true },
+      { label: 'Out for Delivery', time: '', completed: false },
+      { label: 'Delivered', time: '', completed: false }
+    ];
+    document.getElementById('page').innerHTML = `
+      <div class="empty-outer">
+        <div class="back-btn" onclick="go('orders')" style="margin-bottom:20px;display:inline-block;cursor:pointer;font-weight:600">← Back to Orders</div>
+        <h2 class="page-ttl">Track Order #${order.id}</h2>
+        <div class="tracking-timeline">
+          ${steps.map((s, idx) => `
+            <div class="tracking-step">
+              <div class="tracking-dot ${s.completed ? 'completed' : (s.active ? 'active' : '')}"></div>
+              <div class="tracking-content">
+                <strong>${s.label}</strong>
+                ${s.time ? `<div class="time">${s.time}</div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+          <button class="empty-btn" onclick="go('home')">CONTINUE SHOPPING</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- WISHLIST & ORDERS (updated with track button) ----------
+  function toggleWish(id,silent){ if(!me){openModal();return;} const p=DB.find(x=>x.id===id); if(!p)return; let w=wish(), idx=w.findIndex(i=>i.id===id); if(idx>=0){ w.splice(idx,1); if(!silent) showToast('Removed from wishlist'); } else { w.push(p); if(!silent) showToast('❤️ Added to wishlist'); } setWish(w); if(document.querySelector('.pgrid')) renderHome(); }
+  function renderWish() {
+    const w=wish(); if(!w.length){ document.getElementById('page').innerHTML=`<div class="empty-outer"><div class="back-btn" onclick="go('home')">← Continue Shopping</div><div class="empty-box"><div class="empty-ic">❤️</div><h3>Your Wishlist is Empty</h3><p>Save your favourites here.</p><button class="empty-btn" onclick="go('home')">EXPLORE PRODUCTS</button></div></div>`; return; }
+    document.getElementById('page').innerHTML=`<div class="cart-outer"><div class="page-ttl">My Wishlist (${w.length})</div><div class="cart-box">${w.map(i=>`<div class="wl-row" style="display:grid;grid-template-columns:100px 1fr auto;align-items:center;padding:18px;border-bottom:1px solid #f0f0f0"><div class="wl-img" onclick="go('detail',${i.id})"><img src="${i.img}" style="width:100px;height:130px;object-fit:cover"></div><div onclick="go('detail',${i.id})" style="cursor:pointer"><div class="ci-brand">${i.brand}</div><div class="ci-name">${i.name}</div><div><span class="ci-prc">${fmt(i.price)}</span>${i.mrp?`<span class="ci-mrp">${fmt(i.mrp)}</span>`:''}</div></div><div><button class="dbtn dbtn-bag" style="height:44px;min-width:120px;" onclick="addCart(${i.id})">ADD TO BAG</button><button class="ci-rm-btn" style="display:block;margin-top:8px;" onclick="toggleWish(${i.id});renderWish()">REMOVE</button></div></div>`).join('')}</div></div>`;
+  }
+  function renderOrders() {
+    const o=ords().slice().reverse(); if(!o.length){ document.getElementById('page').innerHTML=`<div class="empty-outer"><div class="back-btn" onclick="go('home')">← Back</div><div class="empty-box"><div class="empty-ic">📦</div><h3>No Orders Yet</h3><p>Your orders will appear here.</p><button class="empty-btn" onclick="go('home')">SHOP NOW</button></div></div>`; return; }
+    document.getElementById('page').innerHTML=`<div class="cart-outer"><div class="page-ttl">My Orders</div><div class="cart-box">${o.map(x=>`<div class="ord-card" style="padding:18px;border-bottom:1px solid #f0f0f0"><div style="display:flex;justify-content:space-between;"><span style="font-weight:700">✓ Order #${x.id}</span><span>${fmt(x.total)}</span></div><div style="font-size:13px;color:#666;margin-bottom:6px;">${x.date} • ${x.payment}</div><div style="margin-top:8px;display:flex;gap:10px;"><button class="ci-rm-btn" onclick="go('track',${x.id})">TRACK ORDER</button></div></div>`).join('')}</div></div>`;
+  }
+
+  // ---------- MODAL & AUTH (unchanged) ----------
+  function openModal(){ document.getElementById('modal').classList.add('on'); }
+  function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+  function mTab(t,el){ document.querySelectorAll('.m-tab').forEach(x=>x.classList.remove('on')); el.classList.add('on'); document.getElementById('loginF').classList.toggle('on',t==='login'); document.getElementById('regF').classList.toggle('on',t==='reg'); }
+  function doLogin(){ const u=document.getElementById('lUser').value.trim(), p=document.getElementById('lPass').value.trim(); if(!u||!p){ showToast('⚠️ Enter credentials'); return; } if(users[u]&&users[u].p===p){ me=u; localStorage.setItem('Aditya_me',u); closeModal(); showHdr(); go('home'); showToast('👋 Welcome '+u); } else showToast('❌ Invalid'); }
+  function doRegister(){ const u=document.getElementById('rUser').value.trim(), p=document.getElementById('rPass').value.trim(); if(!u||!p){ showToast('⚠️ Fill all fields'); return; } if(users[u]){ showToast('⚠️ Username exists'); return; } users[u]={p,cart:[],wish:[],orders:[],addresses:[]}; saveU(); me=u; localStorage.setItem('Aditya_me',u); closeModal(); showHdr(); go('home'); showToast('🎉 Welcome!'); }
+  function doGuest(){ me='_g_'; localStorage.setItem('Aditya_me','_g_'); closeModal(); showHdr(); go('home'); showToast('👤 Guest mode'); }
+  function doLogout(){ me=null; localStorage.removeItem('Aditya_me'); showHdr(); go('home'); showToast('✓ Signed out'); }
+
+  // ---------- INIT ----------
+  document.getElementById('srchIn').addEventListener('input', ()=>{ if(document.querySelector('.pgrid')) renderHome(); });
+  document.getElementById('srchIn').addEventListener('keydown', e=>{ if(e.key==='Enter') go('home'); });
+  document.getElementById('modal').addEventListener('click', e=>{ if(e.target===document.getElementById('modal')) closeModal(); });
+  document.getElementById('otpModal').addEventListener('click', e=>{ if(e.target===document.getElementById('otpModal')) document.getElementById('otpModal').classList.remove('show'); });
+  if(me) showHdr();
+  renderHome();
+</script>
+</body>
+</html>
